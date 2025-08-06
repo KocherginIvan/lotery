@@ -2,7 +2,7 @@ import random
 class lotery_bill(): # создание лотерейного билета
     def __init__(self, name):
         self.name = name
-        self.list_0 = random.sample(range(1, 100), 15)
+        self.list_0 = random.sample(range(1, 90), 15)
         self.l1 = random.sample(range(0, 8), 4)
         self.l2 = random.sample(range(0, 8), 4)
         self.l3 = random.sample(range(0, 8), 4)
@@ -25,7 +25,7 @@ class lotery_bill(): # создание лотерейного билета
         for i in range(len(self.list_0)):
             if self.list_0[i] != 0:
                 return False
-            else:
+            if i == len(self.list_0)-1 and self.list_0[i] == 0:
                 return True
     def num_str(self, string, length): # обработка для отображения строки лотерейного билета
         string_out = ''
