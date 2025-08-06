@@ -4,21 +4,34 @@ gamer_name_list = []
 gamer_list = []
 num_gamer = 0
 win_game = False
-try:
-    num_gamer = int(input('Введите количество игроков (людей)'))
-except:
-    print('Введите количество игроков цифрой')
+while True:
+    try:
+        comp_game = input('Игра с компьютером? (да/нет)')
+        if comp_game == 'да' or comp_game == 'Да':
+            comp = True
+        elif comp_game == 'нет' or comp_game == 'Нет':
+            comp = False
+        num_gamer = int(input('Введите количество игроков (людей)'))
+        break
+    except:
+        print('Введите количество игроков цифрой')
 if num_gamer > 0 and gamer_list == []:
     [gamer_name_list.append(f'Игрок {i + 1}') for i in range(num_gamer)]
-    gamer_name_list.append((f'Компьютер'))
+    if comp:
+        gamer_name_list.append((f'Компьютер'))
     [gamer_list.append(lotery_bill(name=gamer_name_list[i])) for i in range(len(gamer_name_list))]
     bingo_barrel_list = random.sample(range(1, 91), 90)
 else:
     bingo_barrel_list = []
 for bingo_barrel in bingo_barrel_list:
-    if len(gamer_name_list) == 1:
-        print('Все игроки проиграли')
-        break
+    if comp:
+        if len(gamer_name_list) == 1:
+            print('Все игроки проиграли')
+            break
+    else:
+        if len(gamer_name_list) == 1:
+            print(f'{gamer_name_list[0]} победил!!!')
+            break
     if win_game == True:
         print(f'Игрок {gamer_name_list[i]} победил!!!')
         break
