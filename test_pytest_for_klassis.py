@@ -15,7 +15,7 @@ class Testlotery_bill:
     def test_cross_check(self):
         a = lotery_bill('max')
         assert a.cross_check(a.list_0[0]) == False
-        assert a.cross_check(1) == True
+        assert a.cross_check(0) == True
     def test_cross_check_win(self):
         a = lotery_bill('max')
         assert a.cross_check_win == False
@@ -32,3 +32,13 @@ class Testlotery_bill:
         assert type(string_1) == str
         assert type(string_2) == str
         assert type(string_3) == str
+    def test_str(self):
+        a = lotery_bill('max')
+        assert str(a)  == f'Лотерейный билет {a.name}\nнезачеркнутые числа билета: {[i if i > 0 else '-' for i in a.list_0]}'
+    def test_eq(self):
+        a = lotery_bill('gamer_1')
+        b = lotery_bill('gamer_2')
+        assert a != b
+    def test_getitem(self):
+        a = lotery_bill('gamer_1')
+        assert a[0] == a.list_0[0]

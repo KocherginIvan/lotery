@@ -19,7 +19,7 @@ class Testlotery_bill_unitest(unittest.TestCase):
     def test_cross_check(self):
         # a = lotery_bill('max')
         self.assertFalse(self.a.cross_check(self.a.list_0[0]))
-        self.assertTrue(self.a.cross_check(1))
+        self.assertTrue(self.a.cross_check(0))
     def test_cross_check_win(self):
         a = lotery_bill('max')
         self.assertFalse(self.a.cross_check_win)
@@ -36,4 +36,14 @@ class Testlotery_bill_unitest(unittest.TestCase):
         self.assertEqual(type(string_1), str)
         self.assertEqual(type(string_2), str)
         self.assertEqual(type(string_3), str)
+    def test_str(self):
+        a = lotery_bill('max')
+        self.assertEqual(str(a), str(f'Лотерейный билет {a.name}\nнезачеркнутые числа билета: {[i if i > 0 else '-' for i in a.list_0]}'))
+    def test_eq(self):
+        a = lotery_bill('gamer_1')
+        b = lotery_bill('gamer_2')
+        self.assertTrue(a != b)
+    def test_getitem(self):
+        a = lotery_bill('gamer_1')
+        self.assertEqual(a[0], a.list_0[0])
 
