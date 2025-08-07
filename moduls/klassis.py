@@ -50,5 +50,11 @@ class lotery_bill(): # создание лотерейного билета
         self.string_separator = '*'*10 + f' {self.name} ' + '*'*10
         return  self.string_separator, self.string_out_1, self.string_out_2, self.string_out_3
 
+    def __str__(self):
+        return f'Лотерейный билет {self.name}\nнезачеркнутые числа билета: {[i if i > 0 else '-' for i in self.list_0]}'
 
+    def __eq__(self, other): # проверка на одинаковые билеты
+        return sorted(self.list_0) == sorted(other.list_0)
 
+    def __getitem__(self, item): # по числам в билете
+        return self.list_0[item]
