@@ -20,7 +20,7 @@ class lotery_bill(): # создание лотерейного билета
             return False
         else:
             return True
-
+    @property
     def cross_check_win(self): # проверка победы
         for i in range(len(self.list_0)):
             if self.list_0[i] != 0:
@@ -44,12 +44,9 @@ class lotery_bill(): # создание лотерейного билета
         return string_out
 
     def bill_out(self): # обработка для отображения лотерейного билета
-        self.string_1 = sorted(self.list_0[0:5])
-        self.string_2 = sorted(self.list_0[5:10])
-        self.string_3 = sorted(self.list_0[10:])
-        self.string_out_1 = self.num_str(self.string_1, self.l1)
-        self.string_out_2 = self.num_str(self.string_2, self.l2)
-        self.string_out_3 = self.num_str(self.string_3, self.l3)
+        self.string_out_1 = self.num_str(sorted(self.list_0[0:5]), self.l1)
+        self.string_out_2 = self.num_str(sorted(self.list_0[5:10]), self.l2)
+        self.string_out_3 = self.num_str(sorted(self.list_0[10:]), self.l3)
         self.string_separator = '*'*10 + f' {self.name} ' + '*'*10
         return  self.string_separator, self.string_out_1, self.string_out_2, self.string_out_3
 
